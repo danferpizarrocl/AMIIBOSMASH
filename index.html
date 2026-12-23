@@ -55,7 +55,7 @@ details{border-top:1px solid #eee;padding:8px 0}summary{font-weight:600;display:
 <div id="splash"><img src="icon-192.png" alt=""><h1>Amiibo Smash</h1><p id="spv"></p></div>
 <div id="app"></div>
 <script>
-const VERSION='1.5';
+const VERSION='1.6';
 const KEY='amiibo-smash-data',LKEY='amiibo-smash-list';
 const PH='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 70"><ellipse cx="30" cy="64" rx="22" ry="5" fill="#ccc"/><circle cx="30" cy="16" r="11" fill="#a9a9ba"/><rect x="18" y="28" width="24" height="30" rx="9" fill="#bdbdcc"/></svg>');
 let data={owned:{},photos:{}};
@@ -89,7 +89,7 @@ function normalize(arr){
   const gw=a.filter(x=>/game\s*&\s*watch/i.test(x.name));
   if(gw.length===1){
     const g=gw[0],i=a.indexOf(g);
-    const v=[0,1,2,3].map(k=>({...g,id:g.id+'-v'+k,variant:k,img:VIMG[k]||g.img,name:k?g.name+' · Variante '+(k+1):g.name}));
+    const v=[0,1,2,3].map(k=>({...g,id:g.id+'-v'+k,variant:k+1,img:VIMG[k]||g.img,name:g.name+' · V'+(k+1)}));
     a.splice(i,1,...v);
   }
   return a.map((x,i)=>({...x,n:i+1}));
