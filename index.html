@@ -28,7 +28,7 @@ body{font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;background:#f3f3f7;col
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;padding:0 14px;max-width:900px;margin:0 auto}
 .am{background:#fff;border-radius:14px;padding:8px 6px 10px;text-align:center;box-shadow:0 1px 3px #0002;position:relative;user-select:none}
 .am.no{opacity:.55}
-.am img{width:100%;height:84px;object-fit:contain}
+.am img{width:100%;height:84px;object-fit:contain}.am img.big2{transform:scale(1.1);transform-origin:50% 100%}.am .ok,.am .info{z-index:1}
 .am .n{font-size:11px;color:#6b6b78;margin-top:2px}
 .am .nm{font-size:12px;font-weight:700;line-height:1.15}
 .ok{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:#1a9a4a;display:flex;align-items:center;justify-content:center}
@@ -55,7 +55,7 @@ details{border-top:1px solid #eee;padding:8px 0}summary{font-weight:600;display:
 <div id="splash"><img src="icon-192.png" alt=""><h1>Amiibo Smash</h1><p id="spv"></p></div>
 <div id="app"></div>
 <script>
-const VERSION='1.6';
+const VERSION='1.7';
 const KEY='amiibo-smash-data',LKEY='amiibo-smash-list';
 const PH='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 70"><ellipse cx="30" cy="64" rx="22" ry="5" fill="#ccc"/><circle cx="30" cy="16" r="11" fill="#a9a9ba"/><rect x="18" y="28" width="24" height="30" rx="9" fill="#bdbdcc"/></svg>');
 let data={owned:{},photos:{}};
@@ -136,7 +136,7 @@ function card(a){
   return `<div class="am ${o?'':'no'}" data-act="card" data-id="${a.id}">
   ${o?`<div class="ok">${svg('chk',14)}</div>`:''}
   ${unlocked?`<button class="info" data-act="info" data-id="${a.id}">i</button>`:''}
-  <img loading="lazy" src="${esc(imgOf(a))}" data-src="${esc(imgOf(a))}" onerror="imgErr(this)" alt="">
+  <img loading="lazy" class="${a.variant===2&&!data.photos[a.id]?'big2':''}" src="${esc(imgOf(a))}" data-src="${esc(imgOf(a))}" onerror="imgErr(this)" alt="">
   <div class="n">N.º ${a.n}${a.variant?' · V'+a.variant:''}</div><div class="nm">${esc(a.name)}</div></div>`;
 }
 
